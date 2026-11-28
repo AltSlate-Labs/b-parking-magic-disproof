@@ -1,0 +1,74 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bayer et~al.(2026)Bayer, Borgwardt, Chambers, Daugherty, Dawkins,
+  Deligeorgaki, Liao, McAllister, Morrison, Nelson, and
+  Vindas-Mel{\'e}ndez]{bayer2026}
+Margaret~M. Bayer, Steffen Borgwardt, Teressa Chambers, Spencer Daugherty,
+  Aleyah Dawkins, Danai Deligeorgaki, Hsin-Chieh Liao, Tyrrell McAllister,
+  Angela Morrison, Garrett Nelson, and Andr{\'e}s~R. Vindas-Mel{\'e}ndez.
+\newblock Combinatorics of generalized parking-function polytopes.
+\newblock \emph{Discrete \& Computational Geometry}, 76\penalty0 (1):\penalty0
+  339--377, 2026.
+
+\bibitem[Br{\"a}nd{\'e}n(2006)]{branden2006}
+Petter Br{\"a}nd{\'e}n.
+\newblock On linear transformations preserving the {P}{\'o}lya frequency
+  property.
+\newblock \emph{Transactions of the American Mathematical Society},
+  358\penalty0 (8):\penalty0 3697--3716, 2006.
+
+\bibitem[Castillo and Liu(2021)]{castilloliu2021}
+Federico Castillo and Fu~Liu.
+\newblock On the {T}odd class of the permutohedral variety.
+\newblock \emph{Algebraic Combinatorics}, 4\penalty0 (3):\penalty0 387--407,
+  2021.
+
+\bibitem[Ferroni(2021)]{ferroni2021}
+Luis Ferroni.
+\newblock Hypersimplices are {E}hrhart positive.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 178:\penalty0
+  105365, 2021.
+
+\bibitem[Ferroni(2022)]{ferroni2022}
+Luis Ferroni.
+\newblock Matroids are not {E}hrhart positive.
+\newblock \emph{Advances in Mathematics}, 402:\penalty0 108337, 2022.
+
+\bibitem[Ferroni and Higashitani(2024)]{ferroni2024}
+Luis Ferroni and Akihiro Higashitani.
+\newblock Examples and counterexamples in {E}hrhart theory.
+\newblock \emph{EMS Surveys in Mathematical Sciences}, 2024.
+\newblock Published online first.
+
+\bibitem[Hanada et~al.(2024)Hanada, Lentfer, and
+  Vindas-Mel{\'e}ndez]{hanada2024}
+Mitsuki Hanada, John Lentfer, and Andr{\'e}s~R. Vindas-Mel{\'e}ndez.
+\newblock Generalized parking function polytopes.
+\newblock \emph{Annals of Combinatorics}, 28\penalty0 (2):\penalty0 575--613,
+  2024.
+
+\bibitem[Hill et~al.(2026)Hill, Luo, Trinh, and Vindas-Mel{\'e}ndez]{hltv2026}
+Charlie Hill, Ambrose Luo, Vu~Trinh, and Andr{\'e}s~R. Vindas-Mel{\'e}ndez.
+\newblock Lattice slices, {E}hrhart polynomials, and magic positivity of
+  generalized parking-function polytopes, 2026.
+\newblock arXiv:2607.15503v1.
+
+\bibitem[Liu and Zhang(2026)]{liuzhang2026}
+Feihu Liu and Zihao Zhang.
+\newblock Magic positivity for the {E}hrhart polynomials of partial
+  permutohedra, 2026.
+\newblock arXiv:2607.03854.
+
+\bibitem[McMullen(1977)]{mcmullen1977}
+Peter McMullen.
+\newblock Valuations and {E}uler-type relations on certain classes of convex
+  polytopes.
+\newblock \emph{Proceedings of the London Mathematical Society (3)},
+  35\penalty0 (1):\penalty0 113--135, 1977.
+
+\end{thebibliography}

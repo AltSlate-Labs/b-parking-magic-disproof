@@ -1,0 +1,267 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ehr}{\operatorname{ehr}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bfb}{\mathbf{b}}
+\newcommand{\bfd}{\mathbf{d}}
+\newcommand{\bfm}{\mathbf{m}}
+\newcommand{\frakX}{\mathfrak{X}}
+
+\title{\textbf{Generalized Parking-Function Polytopes Are Neither Magic Positive Nor Ehrhart Positive for Every $n \ge 14$}}
+\author{Dushyant Rajput\\[4pt]
+{\normalsize AltSlate Labs LLP}\\[2pt]
+{\small\texttt{dushyant@altslate.com}}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hill, Luo, Trinh, and Vindas-Mel\'endez (arXiv:2607.15503, Conjecture~8.1) conjectured that for every $n \ge 3$ and every $\bfb \in \bbZ_{>0}^n$, the $\bfb$-parking-function polytope $\frakX_n(\bfb)$ is magic positive. We disprove this conjecture for every $n \ge 14$. In fact, for every $n \ge 14$ there exists $\bfb \in \bbZ_{>0}^n$ for which $\frakX_n(\bfb)$ is not even Ehrhart positive: its quadratic Ehrhart coefficient $e_2$ is strictly negative, and consequently its $y^2$ magic coefficient $a_2$ is strictly negative as well. The proof expresses $\frakX_n(\bfb) - \bfone$ as a Minkowski sum of truncated unit cubes $Q_k = \{x \in [0,1]^n : \sum x_i \le k\}$ and derives an exact closed-form Ehrhart identity for the gap-$2$ sum $Q_{k-1} + Q_{k+1}$. Extracting $[t^2]$ via Rodrigues' formula and integration by parts yields an explicit positive lower bound that grows exponentially in $n$, overpowering the $O(n^2 (\log n)^2)$ main term for all $n \ge 23$; exact rational arithmetic closes $14 \le n \le 22$. Explicit minimal-ray counterexamples include $n = 14$ with $b_6 = b_{10} = 287$, $n = 15$ with $b_7 = b_{11} = 15$ (and Ehrhart-negative at $16$), and $n = 16$ with $b_6 = b_{12} = 8$. Even restricting to monotone vectors $\bfb$ fails: both monotone increasing ($n = 20$) and monotone decreasing ($n = 22$) counterexamples exist with $e_2 < 0$ and $a_2 < 0$. Finally, the same identity on the top facet shows that the $S_n$-symmetric sum of two hypersimplices $\Delta_{a,n} + \Delta_{b,n}$ has $e_2 < 0$ for every $n \ge 14$ (dimension $d = n - 1 \ge 13$), implying that the Todd class component $\Td_{d-2}(X_d)$ of the permutohedral variety $X_d$ is not pseudo-effective for every $d \ge 13$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a vector $\bfb = (b_1, \dots, b_n) \in \bbZ_{>0}^n$, a \emph{$\bfb$-parking function} is a tuple $(\beta_1, \dots, \beta_n) \in \bbZ_{>0}^n$ whose nondecreasing rearrangement $\beta'_1 \le \dots \le \beta'_n$ satisfies $\beta'_i \le b_1 + \dots + b_i$ for all $1 \le i \le n$. The \emph{$\bfb$-parking-function polytope} $\frakX_n(\bfb)$ is the convex hull in $\bbR^n$ of all $\bfb$-parking functions of length $n$~\cite{hanada2024,bayer2026}.
+
+For a $d$-dimensional lattice polytope $P$, its Ehrhart polynomial $\ehr_P(t) = \#(tP \cap \bbZ^n)$ can be expanded both in the power basis and in the \emph{magic basis}~\cite{ferroni2024}:
+\[
+\ehr_P(t) = \sum_{k=0}^d e_k t^k = \sum_{i=0}^d a_i\, t^i (1+t)^{d-i}.
+\]
+The polytope $P$ is \emph{Ehrhart positive} if $e_k \ge 0$ for all $k$, and \emph{magic positive} if $a_i \ge 0$ for all $i$. Magic positivity strictly implies Ehrhart positivity, and by a theorem of Br\"and\'en~\cite{branden2006} it implies that the $h^*$-polynomial of $P$ is real-rooted.
+
+Recently, Liu and Zhang~\cite{liuzhang2026} proved that the classical parking-function polytope $PF_n = \frakX_n(1,\dots,1)$ is magic positive for all $n \ge 3$, and Hill, Luo, Trinh, and Vindas-Mel\'endez~\cite{hltv2026} classified magic positivity for the two-parameter family $\frakX_n(a,b,\dots,b)$, proving that it holds if and only if $(n,a,b) \neq (2,1,1)$. On the basis of this classification and computations in dimensions $3$ and $4$, they proposed the following conjecture~\cite[Conjecture~8.1]{hltv2026}.
+
+\begin{conjecture}[Hill--Luo--Trinh--Vindas-Mel\'endez]\label{conj:hltv}
+For every $n \ge 3$ and every $\bfb \in \bbZ_{>0}^n$, the polytope $\frakX_n(\bfb)$ is magic positive.
+\end{conjecture}
+
+We prove that Conjecture~\ref{conj:hltv} is false for every $n \ge 14$, failing already at the weaker property of Ehrhart positivity.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 14$, there exists $\bfb \in \bbZ_{>0}^n$ such that the Ehrhart polynomial of $\frakX_n(\bfb)$ has strictly negative quadratic coefficient $e_2 < 0$ and strictly negative magic coefficient $a_2 < 0$. In particular, for every $n \ge 14$ there exist $\bfb$-parking-function polytopes that are neither Ehrhart positive nor magic positive.
+\end{theorem}
+
+\begin{theorem}\label{thm:monotone}
+Ehrhart positivity and magic positivity of $\frakX_n(\bfb)$ also fail when $\bfb$ is restricted to be monotone:
+\begin{enumerate}\itemsep 2pt
+\item For $n = 20$, the nondecreasing vector $\bfb = (1^9, 21^6, 87^5)$ has $e_2 \approx -1.064 \times 10^6$ and $a_2 \approx -1.169 \times 10^6$.
+\item For $n = 22$, the nonincreasing vector $\bfb = (150^7, 51^8, 1^7)$ has $a_2 \approx -4.201 \times 10^5$, and $\bfb = (300^7, 101^8, 1^7)$ has $e_2 \approx -1.969 \times 10^7$ and $a_2 \approx -2.096 \times 10^7$.
+\end{enumerate}
+\end{theorem}
+
+All exact rational computations are verified in under $8$ seconds by the self-contained, dependency-free Python script \texttt{verify\_counterexamples.py} accompanying this paper.
+
+\section{Minkowski Decomposition and the Quadratic Ehrhart Form}\label{sec:setup}
+
+By~\cite{bayer2026} (see also~\cite[Theorem~2.2]{hltv2026}), setting $S_i := b_1 + \dots + b_i$ and $\Sigma_k := \sum_{i=n-k+1}^n S_i$, the polytope $\frakX_n(\bfb)$ is given by $x_i \ge 1$ and $\sum_{i \in A} x_i \le \Sigma_{|A|}$ for all nonempty $A \subseteq [n]$. Shifting by $-\bfone$ yields the integrally equivalent polytope
+\[
+Q(\bfd) := \frakX_n(\bfb) - \bfone = \Bigl\{x \in \bbR_{\ge 0}^n : \sum_{i \in A} x_i \le d_1 + \dots + d_{|A|} \ \text{for all } A \subseteq [n]\Bigr\},
+\]
+where $d_k := S_{n-k+1} - 1 = b_1 + \dots + b_{n-k+1} - 1$ satisfies $d_1 > d_2 > \dots > d_n \ge 0$.
+
+For each $1 \le k \le n$, let $Q_k := \{x \in [0,1]^n : \sum_{i=1}^n x_i \le k\} = Q(1^k, 0^{n-k})$ be the $k$-th truncated unit cube (the independence polytope of the uniform matroid $U_{k,n}$). Because all $Q_k$ are generalized permutohedra whose normal fans are refined by the braid arrangement, Minkowski addition adds their support functions directly:
+\[
+Q(\bfd) = \sum_{k=1}^{n-1} b_{n-k+1}\, Q_k + (b_1 - 1)\, Q_n.
+\]
+Set $m_k := b_{n-k+1}$ for $1 \le k \le n - 1$ and $m_n := b_1 - 1$. By McMullen's theorem on Minkowski sums of compatible lattice polytopes~\cite{mcmullen1977}, $\#\bigl((\sum_{k=1}^n m_k Q_k) \cap \bbZ^n\bigr)$ is a polynomial of total degree $n$ in $(m_1, \dots, m_n)$. Scaling $m_k \mapsto t m_k$, the Ehrhart coefficients $e_1$ and $e_2$ of $\frakX_n(\bfb)$ are respectively a homogeneous linear form and a homogeneous quadratic form in $\bfm = (m_1, \dots, m_n)$:
+\[
+e_1(\bfm) = \sum_{k=1}^n m_k\, e_1(Q_k), \qquad e_2(\bfm) = \sum_{k=1}^n m_k^2\, e_2(Q_k) + \sum_{1 \le a < b \le n} m_a m_b\,\bigl(e_2(Q_a + Q_b) - e_2(Q_a) - e_2(Q_b)\bigr).
+\]
+Extracting $[y^2]$ from $(1-y)^n \ehr(y/(1-y)) = \sum_{i=0}^n a_i y^i$ gives
+\[
+a_2 = e_2 - (n - 1) e_1 + \binom{n}{2}.
+\]
+Consequently, whenever $e_2(Q_a + Q_b) < 0$ for some $1 \le a < b \le n - 1$, taking $\bfb(\lambda) := \bfone + \lambda(e_{n-a+1} + e_{n-b+1}) \in \bbZ_{>0}^n$ yields
+\[
+e_2\bigl(\frakX_n(\bfb(\lambda))\bigr) = e_2(Q_a + Q_b)\,\lambda^2 + O(\lambda), \qquad a_2\bigl(\frakX_n(\bfb(\lambda))\bigr) = e_2(Q_a + Q_b)\,\lambda^2 + O(\lambda),
+\]
+so both $e_2$ and $a_2$ are strictly negative for all sufficiently large $\lambda \in \bbZ_{>0}$.
+
+\section{Analytic Proof of \texorpdfstring{$e_2(Q_{k-1} + Q_{k+1}) < 0$}{e2(Q(k-1)+Q(k+1)) < 0} for All \texorpdfstring{$n \ge 23$}{n >= 23}}\label{sec:proof}
+
+Throughout this section, let $H_m := \sum_{i=1}^m \frac{1}{i}$ and $H_m^{(2)} := \sum_{i=1}^m \frac{1}{i^2}$ (with $H_0 = 0$).
+
+\begin{lemma}[Exact Gap-$2$ Ehrhart Identity]\label{lem:gap2}
+For all integers $n \ge 4$, $2 \le k \le n - 1$, and $t \ge 0$,
+\[
+\ehr_{Q_{k-1} + Q_{k+1}}(t) = \ehr_{Q_k}(2t) - \binom{n}{k} \sum_{r=0}^{t-1} \binom{r+k-1}{k-1}\binom{r+n-k}{n-k}.
+\]
+Similarly, for the top facet $\Delta_{k-1,n} + \Delta_{k+1,n}$ with $2 \le k \le n - 2$,
+\[
+\ehr_{\Delta_{k-1,n} + \Delta_{k+1,n}}(t) = \ehr_{\Delta_{k,n}}(2t) - \binom{n}{k} \sum_{r=0}^{t-1} \binom{r+k-1}{k-1}\binom{r+n-k-1}{n-k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+At $t = 0$ both sides equal $1$; fix $t \ge 1$. Since $Q_{k-1} + Q_{k+1} = Q(2^{k-1}, 1^2, 0^{n-k-1})$, its prefix-sum bounds are $U(m) = 2m$ for $m \le k-1$, $U(k) = 2k-1$, and $U(m) = 2k$ for $m \ge k+1$. For any $x \in t(2Q_k) \cap \bbZ^n = \{x \in \{0,\dots,2t\}^n : \sum_{i=1}^n x_i \le 2kt\}$, all bounds for $|S| \le k-1$ hold automatically from $x_i \le 2t$, and all bounds for $|S| \ge k+1$ hold from $x_i \ge 0$ and $\sum x_i \le 2kt$. Hence $x \in t(Q_{k-1} + Q_{k+1})$ if and only if $\sum_{i \in S} (x_i - t) \le (k-1)t$ for all $k$-subsets $S \subseteq [n]$.
+
+Let $A_+ := \{i \in [n] : x_i > t\}$ and $m := |A_+|$.
+\begin{itemize}\itemsep 1pt
+\item If $m \le k-1$, then for every $k$-subset $S$, $\sum_{i \in S}(x_i - t) \le \sum_{i \in A_+}(x_i - t) \le mt \le (k-1)t$.
+\item If $m \ge k+1$, then $\sum_{i \in S}(x_i - t) \le \sum_{i \in A_+}(x_i - t) = \sum_{i \in A_+} x_i - mt \le 2kt - mt \le (k-1)t$.
+\end{itemize}
+Therefore $x \in t(2Q_k) \cap \bbZ^n$ violates the $k$-subset constraint if and only if $m = k$ and $s := \sum_{i \in A_+}(x_i - t)$ satisfies $(k-1)t + 1 \le s \le kt$. Set $r := kt - s \in \{0, 1, \dots, t-1\}$. For a fixed $k$-subset $A_+$ (chosen in $\binom{n}{k}$ ways):
+\begin{itemize}\itemsep 1pt
+\item The integers $w_i := 2t - x_i \in \{0, \dots, t-1\}$ ($i \in A_+$) sum to $r \le t-1$, so no upper bound can be violated, giving $\binom{r+k-1}{k-1}$ choices.
+\item The integers $x_i \in \{0, \dots, t\}$ ($i \notin A_+$) satisfy $\sum_{i \notin A_+} x_i \le 2kt - (kt + s) = r \le t-1$, so again no upper bound is active, giving $\binom{r+n-k}{n-k}$ choices (and $\binom{r+n-k-1}{n-k-1}$ when equality holds on the top facet $\sum x_i = 2kt$).
+\end{itemize}
+Summing over $r = 0, \dots, t-1$ and subtracting from $\ehr_{Q_k}(2t)$ proves both identities.
+\end{proof}
+
+\begin{lemma}[Positive Closed Form and Lower Bound for {$[t^2] F_{a,b}$}]\label{lem:Fab}
+For all integers $1 \le a \le b$, define $F_{a,b}(t) := \sum_{r=0}^{t-1} \binom{r+a}{a}\binom{r+b}{b}$. Then
+\[
+[t^2] F_{a,b}(t) = \frac{a!\,b!}{(a+b+1)!}\left(H_b + \sum_{m=1}^{a} \frac{1}{m}\binom{b+m}{m}\right) > \frac{1}{a(a+b+1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+From $\sum_{r \ge 0} \binom{r+a}{a}\binom{r+b}{b} x^r = (1-x)^{-(a+b+1)} \sum_{j=0}^{a} \binom{a}{j}\binom{b}{j} x^j$, extracting $[x^r]$ and summing $r = 0, \dots, t-1$ via the hockey-stick identity gives
+\[
+F_{a,b}(t) = \sum_{j=0}^{a} \binom{a}{j}\binom{b}{j} \binom{t+a+b-j}{a+b+1}.
+\]
+Writing $\binom{t+a+b-j}{a+b+1} = \frac{t}{(a+b+1)!}\prod_{u=1}^{a+b-j}(t+u)\prod_{v=1}^{j}(t-v)$, the coefficient of $t^2$ in the $j$-th binomial is
+\[
+\frac{(-1)^j}{(a+b+1)\binom{a+b}{j}}(H_{a+b-j} - H_j) = (-1)^j \int_0^1 x^{a+b-j}(1-x)^j \ln\!\left(\frac{x}{1-x}\right) dx,
+\]
+obtained by differentiating the Beta integral $B(p,q) = \int_0^1 x^{p-1}(1-x)^{q-1}\,dx$ in $p$ and $q$. Summing over $j = 0, \dots, a$ and applying Rodrigues' formula $\sum_{j=0}^{a}\binom{a}{j}\binom{b}{j} x^{b-j}(x-1)^j = \frac{1}{a!}\frac{d^a}{dx^a}(x^b(x-1)^a)$ gives
+\[
+[t^2] F_{a,b}(t) = \frac{1}{a!} \int_0^1 \left[x^a \ln\!\left(\frac{x}{1-x}\right)\right] \frac{d^a}{dx^a}\bigl(x^b(x-1)^a\bigr)\,dx.
+\]
+Let $g(x) := x^a \ln x - x^a \ln(1-x)$. Integrating by parts $a$ times, every boundary term at $x = 0$ and $x = 1$ vanishes: for $0 \le r \le a-1$, $g^{(r)}(x) = O((1-x)^{-r})$ (or $O(\ln(1-x))$ for $r=0$) near $1$ while $\frac{d^{a-1-r}}{dx^{a-1-r}}(x^b(x-1)^a)$ vanishes to order $r+1$ at $1$, and near $0$ the product is $O(x^{a+1}\ln x) \to 0$. Using
+\[
+\frac{d^a}{dx^a}(x^a \ln x) = a!(\ln x + H_a), \qquad -\frac{d^a}{dx^a}\bigl(x^a \ln(1-x)\bigr) = -a!\ln(1-x) + a!\sum_{m=1}^{a}\frac{1}{m}\binom{a}{m}\frac{x^m}{(1-x)^m}
+\]
+together with $(-1)^a (x-1)^a = (1-x)^a$, we obtain
+\[
+[t^2] F_{a,b}(t) = \int_0^1 x^b(1-x)^a \left(\ln\!\left(\frac{x}{1-x}\right) + H_a + \sum_{m=1}^{a}\frac{1}{m}\binom{a}{m}\frac{x^m}{(1-x)^m}\right) dx.
+\]
+The logarithmic integral equals $\frac{a!\,b!}{(a+b+1)!}(H_b - H_a)$, cancelling $-H_a$, and the $m$-th sum term evaluates to
+\[
+\frac{1}{m}\binom{a}{m}\frac{(b+m)!\,(a-m)!}{(a+b+1)!} = \frac{a!\,b!}{(a+b+1)!}\cdot\frac{1}{m}\binom{b+m}{m}.
+\]
+Every term is strictly positive; retaining only $m = a$ gives the lower bound $\frac{1}{a(a+b+1)}$.
+\end{proof}
+
+\begin{lemma}[Upper Bound on $e_2(Q_k)$ and $e_2(\Delta_{k,n})$]\label{lem:upper}
+For all $n \ge 2$ and $1 \le k \le \lfloor n/2 \rfloor$,
+\begin{align*}
+e_2(Q_k) &= \frac{k^2}{2}\bigl(H_n^2 - H_n^{(2)}\bigr) - \sum_{j=1}^{k-1} \frac{(k-j)^2}{j}(H_{n-j} - H_{j-1}) < \frac{k^2}{2} H_n^2,\\
+e_2(\Delta_{k,n}) &= \frac{k^2}{2}\bigl(H_{n-1}^2 - H_{n-1}^{(2)}\bigr) - n\sum_{j=1}^{k-1} \frac{(k-j)^2}{j(n-j)}(H_{n-1-j} - H_{j-1}) < \frac{k^2}{2} H_n^2.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Inclusion--exclusion on $x_i \le t$ gives $\ehr_{Q_k}(t) = \sum_{j=0}^{k-1}(-1)^j\binom{n}{j}\binom{(k-j)t+n-j}{n}$ and $\ehr_{\Delta_{k,n}}(t) = \sum_{j=0}^{k-1}(-1)^j\binom{n}{j}\binom{(k-j)t+n-1-j}{n-1}$. Extracting $[t^2]$ from $j = 0$ gives $\frac{k^2}{2}(H_D^2 - H_D^{(2)})$ ($D = n$ or $n-1$). For $1 \le j \le k-1$, the linear factor $u = (k-j)t$ enters $\binom{u+D-j}{D}$ with sign $(-1)^{j-1}$, so $(-1)^j(-1)^{j-1} = -1$ and the factorial prefactors simplify to $-1/j$ (for $D = n$) and $-n/(j(n-j))$ (for $D = n-1$). Since $j \le k-1 \le \frac{n}{2}-1$, we have $D - j \ge n - k > j - 1$, so $H_{D-j} - H_{j-1} > 0$ for every $j \ge 1$. Dropping the negative $j \ge 1$ sum and $-H_D^{(2)}$ yields both bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $k := \lfloor n/2 \rfloor$. By Lemmas~\ref{lem:gap2}--\ref{lem:upper} (with $a = k-1 \le n-k = b$, so $a+b+1 = n$),
+\[
+e_2(Q_{k-1} + Q_{k+1}) = 4e_2(Q_k) - \binom{n}{k}[t^2] F_{k-1, n-k}(t) < 2k^2 H_n^2 - \frac{\binom{n}{k}}{(k-1)n}.
+\]
+Set $L(n) := 2k^2(k-1)n H_n^2$ and $R(n) := \binom{n}{k}$. At $n = 23$ ($k = 11$), exact rational evaluation gives $L(23)/R(23) \approx 0.5741 < 1$. For every $n \ge 23$, $k \ge 11$ and $H_n \ge H_{23} > 3$, so $H_{n+1}/H_n = 1 + \frac{1}{(n+1)H_n} < \frac{73}{72}$, and
+\[
+\frac{L(n+1)}{L(n)} \le \left(\frac{12}{11}\right)^2\frac{11}{10}\frac{24}{23}\left(\frac{73}{72}\right)^2 \approx 1.4042 < 1.92 = \frac{48}{25} \le \frac{R(n+1)}{R(n)}
+\]
+(since $R(2m+1)/R(2m) = \frac{2m+1}{m+1} \ge \frac{25}{13} > \frac{48}{25}$ and $R(2m+2)/R(2m+1) = 2$). By induction, $L(n) < R(n)$ and hence $e_2(Q_{k-1} + Q_{k+1}) < 0$ for every $n \ge 23$.
+
+For $14 \le n \le 22$, exact rational evaluation (Table~\ref{tab:bridge}) gives $e_2(Q_a + Q_b) < 0$ for $(a,b) = (5,9)$ at $n = 14, 15$, $(6,10)$ at $n = 16$, and $(k-1, k+1)$ for $17 \le n \le 22$. By Section~\ref{sec:setup}, $\bfb(\lambda) = \bfone + \lambda(e_{n-a+1} + e_{n-b+1})$ therefore has $e_2 < 0$ and $a_2 < 0$ for all sufficiently large $\lambda \in \bbZ_{>0}$ and every $n \ge 14$.
+\end{proof}
+
+\section{Exact Counterexamples and Monotone Failure}\label{sec:examples}
+
+For arbitrary $1 \le a < b \le n$, the exact count of $t(Q_a + Q_b) \cap \bbZ^n$ generalizes Lemma~\ref{lem:gap2} directly by summing over $m = |A_+| \in \{a+1, \dots, b-1\}$ and $s \in [at+1, \min(m, a+b-m)t]$:
+\begin{align*}
+\ehr_{Q_a + Q_b}(t)
+&= \#\Bigl\{x \in \{0,\dots,2t\}^n : \sum_{i=1}^n x_i \le (a+b)t\Bigr\}\\
+&\quad - \sum_{m=a+1}^{b-1}\binom{n}{m}\sum_{s=at+1}^{\min(m, a+b-m)t} N_{\ge 1}(m,t,s)\, N_{\le}\bigl(n-m, t, (a+b-m)t - s\bigr),
+\end{align*}
+where $N_{\ge 1}(m,t,s) = \#\{y \in \{1,\dots,t\}^m : \sum y_i = s\}$ and $N_{\le}(r,t,B) = \#\{x \in \{0,\dots,t\}^r : \sum x_i \le B\}$ are single inclusion--exclusion sums. Our verifier \texttt{verify\_counterexamples.py} cross-checks this formula against an independent dynamic-programming lattice-point counter at $n = 6, 7, 8, 14$.
+
+\begin{table}[!htb]\centering\small
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$n$ & $(a,b)$ & $e_2(Q_a + Q_b)$ & $e_2(\Delta_{a,n} + \Delta_{b,n})$ \\
+\midrule
+14 & $(5,9)$  & $-36952721/3880800 \approx -9.52$       & $-5523479/39600 \approx -139.48$ \\
+15 & $(5,9)$  & $-45870125599/151351200 \approx -303.07$ & $-9945663589/21621600 \approx -459.99$ \\
+16 & $(6,10)$ & $-514182671/514800 \approx -998.80$      & $-8005968877/6306300 \approx -1269.52$ \\
+17 & $(7,9)$  & $-3.141$    & $-168.034$ \\
+18 & $(8,10)$ & $-224.655$  & $-461.064$ \\
+19 & $(8,10)$ & $-677.520$  & $-955.009$ \\
+20 & $(9,11)$ & $-1505.691$ & $-1923.822$ \\
+21 & $(9,11)$ & $-2995.275$ & $-3540.014$ \\
+22 & $(10,12)$ & $-5784.256$ & $-6662.496$ \\
+23 & $(10,12)$ & $-10641.773$ & $-11905.334$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact quadratic Ehrhart coefficients bridging $14 \le n \le 23$ (exact rational arithmetic in \texttt{verify\_counterexamples.py}). For every $n \ge 23$, Lemmas~\ref{lem:gap2}--\ref{lem:upper} give $e_2 < 0$ analytically.}\label{tab:bridge}
+\end{table}
+
+\begin{table}[!htb]\centering\small
+\begin{tabular}{@{}clrrl@{}}
+\toprule
+$n$ & $\bfb$ & $e_2$ & $a_2$ & Notes \\
+\midrule
+14 & $(1^5, 286, 1^3, 286, 1^4)$ & $+87567.0$ & $+1985.7$ & control (positive) \\
+\textbf{14} & $\mathbf{(1^5, 287, 1^3, 287, 1^4)}$ & $+85119.5$ & $\mathbf{-756.3}$ & sharp equal-bump threshold \\
+15 & $(1^6, 14, 1^3, 14, 1^4)$ & $+7629.4$ & $+1238.2$ & control (positive) \\
+\textbf{15} & $\mathbf{(1^6, 15, 1^3, 15, 1^4)}$ & $+3050.5$ & $\mathbf{-3670.8}$ & magic-negative \\
+\textbf{15} & $\mathbf{(1^6, 16, 1^3, 16, 1^4)}$ & $\mathbf{-2134.6}$ & $\mathbf{-9185.9}$ & Ehrhart-negative \\
+\textbf{16} & $\mathbf{(1^5, 8, 1^5, 8, 1^4)}$ & $+1529.0$ & $\mathbf{-3723.9}$ & small-entry counterexample \\
+\textbf{20} & $\mathbf{(1^9, 21^6, 87^5)}$ & $\mathbf{-1.064 \times 10^6}$ & $\mathbf{-1.169 \times 10^6}$ & monotone increasing \\
+\textbf{22} & $\mathbf{(150^7, 51^8, 1^7)}$ & $+215657.4$ & $\mathbf{-4.201 \times 10^5}$ & monotone decreasing ($a_2 < 0$) \\
+\textbf{22} & $\mathbf{(300^7, 101^8, 1^7)}$ & $\mathbf{-1.969 \times 10^7}$ & $\mathbf{-2.096 \times 10^7}$ & monotone decreasing ($e_2 < 0$) \\
+\bottomrule
+\end{tabular}
+\caption{Explicit counterexamples to Conjecture~\ref{conj:hltv} and its monotone restrictions. Exact rational values of $a_2$ at $n = 14, 15, 16$ are $-8337823/11025$, $-708642481/193050$, and $-7668220831/2059200$.}\label{tab:examples}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monotone}]
+Writing $e_2(\bfm) = \bfm^T M \bfm$ in the basis $Q_1, \dots, Q_n$, the monotone increasing cone $b_1 \le \dots \le b_n$ corresponds to $m_1 \ge \dots \ge m_{n-1} \ge m_n + 1$, spanned by the prefix rays $v^{(r)} = (1^r, 0^{n-r})$; the monotone decreasing cone $b_1 \ge \dots \ge b_n$ is spanned by the suffix rays $w^{(r)} = (0^r, 1^{n-r})$. Exact rational evaluation of $M$ via \texttt{verify\_counterexamples.py} shows that $(v^{(5)}, v^{(11)})$ at $n = 20$ and $(w^{(7)}, w^{(15)})$ at $n = 22$ violate Cauchy--Schwarz ($Q_{r,s}/\sqrt{Q_{r,r}Q_{s,s}} = -1.3808$ and $-1.0459$, respectively), yielding the explicit counterexamples in Table~\ref{tab:examples}.
+\end{proof}
+
+\section{Remarks on Two Hypersimplices and the Permutohedral Todd Class}\label{sec:remarks}
+
+\begin{remark}[Sums of two hypersimplices, $d \ge 13$]
+While every single hypersimplex $\Delta_{k,n}$ is Ehrhart positive~\cite{ferroni2021}, Lemmas~\ref{lem:gap2}--\ref{lem:upper} and Table~\ref{tab:bridge} show that the $S_n$-symmetric Minkowski sum $\Delta_{a,n} + \Delta_{b,n}$ has $e_2 < 0$ for every $n \ge 14$ (dimension $d = n - 1 \ge 13$), starting with $e_2(\Delta_{5,14} + \Delta_{9,14}) = -\frac{5523479}{39600} \approx -139.48$. In particular, even generic permutohedra (orbit polytopes $\operatorname{conv}(S_n \cdot \bfd)$) fail Ehrhart positivity in every dimension $d \ge 13$, complementing Ferroni's non-symmetric matroid counterexamples~\cite{ferroni2022} ($n \ge 19$, $d \ge 18$).
+\end{remark}
+
+\begin{remark}[Non-effectiveness of $\Td(X_d)$ for $d \ge 13$]
+On the $d$-dimensional permutohedral variety $X_d$, the generic permutohedron $P = \Pi_{d+1} + \lambda(\Delta_{a,d+1} + \Delta_{b,d+1})$ defines an ample divisor $D_P$ whose quadratic Ehrhart coefficient equals $\frac{1}{2}\int_{X_d} D_P^2 \cdot \Td_{d-2}(X_d)$. Since $e_2(P) < 0$ for large $\lambda$ whenever $d \ge 13$, the Todd class component $\Td_{d-2}(X_d)$ is not pseudo-effective (and in particular $\Td(X_d)$ is not effective) for every $d \ge 13$, sharpening Castillo and Liu's bound $d \ge 24$~\cite{castilloliu2021}.
+\end{remark}
+
+\begin{remark}[What remains open]
+At $n = 13$, the quadratic form $e_2$ on both $\{Q_k\}$ and $\{\Delta_{k,13}\}$ is strictly copositive, so $n = 14$ is the sharp threshold for $e_2$-negativity. Moreover, the $h^*$-polynomials of $\Delta_{4,14} + \Delta_{8,14}$ and $Q_4 + Q_8$ in $\bbR^{14}$ remain real-rooted despite $e_2 < 0$; whether $h^*(\frakX_n(\bfb))$ is always real-rooted for all $n$ and $\bfb \in \bbZ_{>0}^n$ remains open.
+\end{remark}
+
+\paragraph{Tool and Computational Disclosure.}
+Exploratory computations, counterexample search, and manuscript preparation used AI coding and reasoning assistants (Claude Fable~5.2 and Gemini~4~Neon). Every mathematical step in Lemmas~\ref{lem:gap2}--\ref{lem:upper} and Theorems~\ref{thm:main}--\ref{thm:monotone} was independently checked, and all rational numbers are reproduced by the standalone exact-arithmetic script \texttt{verify\_counterexamples.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
