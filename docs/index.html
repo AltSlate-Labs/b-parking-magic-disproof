@@ -100,7 +100,7 @@ the unit cube with its corner sliced off at height $k$. The amounts come straigh
 says how much of $Q_k$ goes in. Raising one entry of $\mathbf b$ just adds more of one ingredient.</p>
 
 <p>Now look at the coefficient $e_2$. Under Minkowski sums it behaves like a <strong>quadratic form</strong> in the amounts:
-$$e_2=\sum_k m_k^2\,e_2(Q_k)\;+\;\sum_{a<b} m_a m_b\cdot(\text{interaction of }Q_a\text{ and }Q_b).$$
+$$e_2=\sum_k m_k^2\,e_2(Q_k)\;+\;\sum_{a\lt b} m_a m_b\cdot(\text{interaction of }Q_a\text{ and }Q_b).$$
 Also $a_2 = e_2-(n-1)e_1+\binom n2$, where $e_1$ is only <em>linear</em> in the amounts. So if any pair of
 ingredients has a negative interaction, pour in a lot of both. The negative quadratic term grows like $\lambda^2$ and eventually beats everything
 else. Both $e_2$ and $a_2$ go negative.</p>
@@ -232,7 +232,7 @@ python3 verify_counterexamples.py</code></pre>
     el("line", { x1: L2, y1: Y2(v), x2: R2, y2: Y2(v), stroke: css("--rule") }, s2);
   });
   el("line", { x1: X2(17), y1: T2, x2: X2(17), y2: B2, stroke: css("--accent"), "stroke-dasharray": "5 4" }, s2);
-  txt(s2, X2(17) + 6, T2 + 12, "n = 17: sliver wins");
+  txt(s2, X2(17) + 6, B2 - 10, "n = 17: sliver wins");
   [{ j: 1, name: "doubled cube 4·e₂(Q_k)  (~ n² log² n)", dash: "" },
    { j: 2, name: "missing sliver  (~ C(n, k))", dash: "6 3" }].forEach(function (s, k) {
     el("polyline", { points: race.map(function (r) { return X2(r[0]) + "," + Y2(r[s.j]); }).join(" "),
