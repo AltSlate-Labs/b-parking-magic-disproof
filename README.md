@@ -37,6 +37,16 @@ python3 verify_counterexamples.py
 
 Zero external dependencies; runs in ~8 seconds using exact `fractions.Fraction` arithmetic.
 
+## Independent checks
+
+```bash
+python3 independent_checks.py   # about 45 s, needs sympy for the last item
+```
+
+A second script, written separately from the verifier. It reproduces the source paper's own worked example $\mathfrak{X}_3(2,3,1)$ and its Theorem 7.2, checks Lemmas 1–3 against brute force, checks the bilinear method against direct Ehrhart polynomials, and checks the two claims in the final remark (strict copositivity of $e_2$ at $n = 13$, and real-rooted $h^*$-polynomials).
+
+**Not machine-checked:** the Todd-class remark, which is a standard intersection-theory argument applied to the computed $e_2 < 0$.
+
 ## Files
 
 ```

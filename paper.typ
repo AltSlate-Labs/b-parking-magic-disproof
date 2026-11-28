@@ -63,8 +63,9 @@ The polytope $P$ is _Ehrhart positive_ if $e_k >= 0$ for all $k$, and _magic pos
 Magic positivity strictly implies Ehrhart positivity, and by a theorem of Brändén @branden2006 it implies that the
 $h^*$-polynomial of $P$ is real-rooted.
 
-Recently, Liu and Zhang @liuzhang2026 proved that the classical parking-function polytope
-$P F_n = frak(X)_n (1, dots, 1)$ is magic positive for all $n >= 3$, and Hill, Luo, Trinh, and Vindas-Meléndez
+Recently, Liu and Zhang @liuzhang2026 proved that partial permutohedra in the stable range are magic positive apart from
+one two-dimensional exception; these include the classical parking-function polytope
+$P F_n = frak(X)_n (1, dots, 1)$ for all $n >= 3$, and Hill, Luo, Trinh, and Vindas-Meléndez
 @hltv2026 classified magic positivity for the two-parameter family $frak(X)_n (a, b, dots, b)$, proving that it holds
 if and only if $(n, a, b) != (2, 1, 1)$. On the basis of this result and computations in dimensions $3$ and $4$,
 they proposed the following conjecture (@hltv2026, Conjecture 8.1):
@@ -303,9 +304,11 @@ Table 2. $square$
   permutohedron $P = Pi_(d+1) + lambda (Delta_(a, d+1) + Delta_(b, d+1))$ defines an ample divisor $D_P$ whose
   quadratic Ehrhart coefficient equals $1 / 2 integral_(X_d) D_P^2 dot "Td"_(d-2)(X_d)$. Since $e_2(P) < 0$ for large
   $lambda$ whenever $d >= 13$, the Todd class component $"Td"_(d-2)(X_d)$ is not pseudo-effective (and in particular
-  $"Td"(X_d)$ is not effective) for every $d >= 13$, sharpening Castillo and Liu's bound $d >= 24$ @castilloliu2021.
+  $"Td"(X_d)$ is not effective) for every $d >= 13$, improving on Castillo and Liu's bound $d >= 24$ @castilloliu2021.
+  (Since nef divisors meet effective cycles nonnegatively, Ferroni's matroid counterexamples @ferroni2022 already
+  give non-effectiveness for $d >= 18$ by the same argument.)
 + *What remains open.* At $n = 13$, the quadratic form $e_2$ on both ${Q_k}$ and ${Delta_(k, 13)}$ is strictly
-  copositive, so $n = 14$ is the sharp threshold for $e_2$-negativity. Moreover, the $h^*$-polynomials of
+  copositive (checked exactly, as is the next claim, by `independent_checks.py`), so $n = 14$ is the sharp threshold for $e_2$-negativity. Moreover, the $h^*$-polynomials of
   $Delta_(4, 14) + Delta_(8, 14)$ and $Q_4 + Q_8$ in $RR^14$ remain real-rooted despite $e_2 < 0$; whether
   $h^*(frak(X)_n (bold(b)))$ is always real-rooted for all $n$ and $bold(b) in ZZ_(>0)^n$ remains open.
 
