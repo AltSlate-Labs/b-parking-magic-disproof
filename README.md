@@ -13,6 +13,8 @@ Dushyant Rajput · AltSlate Labs LLP
 **Intuitive explainer:** <https://altslate-labs.github.io/b-parking-magic-disproof/>  
 **Companion result:** [Binder–Vecchi disproof](https://github.com/AltSlate-Labs/binder-vecchi-disproof)
 
+<p align="center"><img src="docs/card.png" alt="Result summary card" width="760"></p>
+
 ## Summary
 
 Hill, Luo, Trinh, and Vindas-Meléndez conjectured ([arXiv:2607.15503](https://arxiv.org/abs/2607.15503), Conjecture 8.1) that for every $n \ge 3$ and every $\mathbf{b} \in \mathbb{Z}_{>0}^n$, the $\mathbf{b}$-parking-function polytope $\mathfrak{X}_n(\mathbf{b})$ is magic positive.
