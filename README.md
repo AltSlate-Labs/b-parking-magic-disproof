@@ -10,6 +10,9 @@ Dushyant Rajput · AltSlate Labs LLP
   <img alt="Verification" src="https://img.shields.io/badge/exact%20rational%20verifier-~8s%20pure%20Python-2e7d32?style=flat-square">
 </p>
 
+**Intuitive explainer:** <https://altslate-labs.github.io/b-parking-magic-disproof/>  
+**Companion result:** [Binder–Vecchi disproof](https://github.com/AltSlate-Labs/binder-vecchi-disproof)
+
 ## Summary
 
 Hill, Luo, Trinh, and Vindas-Meléndez conjectured ([arXiv:2607.15503](https://arxiv.org/abs/2607.15503), Conjecture 8.1) that for every $n \ge 3$ and every $\mathbf{b} \in \mathbb{Z}_{>0}^n$, the $\mathbf{b}$-parking-function polytope $\mathfrak{X}_n(\mathbf{b})$ is magic positive.
@@ -41,4 +44,5 @@ verify_counterexamples.py              self-contained exact-rational verifier
 arxiv/                                 LaTeX source for arXiv (main.tex, main.bbl, refs.bib, main.pdf)
 b-parking-magic-disproof-arxiv.tar.gz  ready-to-upload arXiv tarball
 ARXIV_SUBMISSION.md                    arXiv build & upload instructions
+docs/index.html                        intuitive explainer (GitHub Pages)
 ```

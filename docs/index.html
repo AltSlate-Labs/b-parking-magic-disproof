@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking Polytopes Go Negative</title>
+<meta name="description" content="An intuitive walk through the disproof of Hill–Luo–Trinh–Vindas-Meléndez Conjecture 8.1: b-parking-function polytopes are not magic positive (or even Ehrhart positive) for every n ≥ 14.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5f5e58; --rule: #e3e0d8;
+    --card: #ffffff; --accent: #b5341f; --ok: #2e7d32; --bar: #8a8780;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --fg: #ecebe6; --muted: #a8a69e; --rule: #2f2e2a;
+      --card: #1f1e1b; --accent: #ff7a5c; --ok: #7fc784; --bar: #8f8c84;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --fg: #ecebe6; --muted: #a8a69e; --rule: #2f2e2a;
+    --card: #1f1e1b; --accent: #ff7a5c; --ok: #7fc784; --bar: #8f8c84;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.3rem; margin: 48px 0 8px; }
+  .by { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+  a { color: var(--accent); }
+  .lede { font-size: 1.12rem; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px 20px; margin: 22px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; font-family: system-ui, sans-serif; letter-spacing: .02em; }
+  .note { color: var(--muted); font-size: .92rem; }
+  .pill { display: inline-block; font: 600 .78rem system-ui, sans-serif; padding: 2px 9px;
+    border-radius: 99px; border: 1px solid var(--rule); color: var(--muted); margin-right: 6px; }
+  figure { margin: 26px 0; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  svg text { fill: var(--muted); font: 12px system-ui, sans-serif; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font: .92rem system-ui, sans-serif; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  td.bad { color: var(--accent); font-weight: 600; }
+  ul li { margin: 6px 0; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Generalized parking-function polytopes are not magic positive</h1>
+<div class="by">Dushyant Rajput · AltSlate Labs ·
+  <a href="https://github.com/AltSlate-Labs/b-parking-magic-disproof/blob/main/paper.pdf">paper (PDF)</a> ·
+  <a href="https://github.com/AltSlate-Labs/b-parking-magic-disproof">code &amp; source</a><br>
+  <span class="pill">preprint, not peer-reviewed</span><span class="pill">exact verifier ≈ 8 s</span></div>
+
+<p class="lede">Hill, Luo, Trinh and Vindas-Meléndez conjectured that every polytope in a natural family built from parking functions
+has a strong positivity property. It holds in every small case anyone checked. It fails from dimension 14 on, and the reason is a
+contest between a quantity that grows like a polynomial and one that grows exponentially.</p>
+
+<h2>1. Parking functions and their polytope</h2>
+
+<p>Picture $n$ cars arriving at a one-way street with numbered spots. Each car has a preferred spot, drives there, and takes the
+next free spot if it is taken. A list of preferences is a <em>parking function</em> if every car parks. Sorted, the preferences
+must satisfy $\beta'_i \le i$.</p>
+
+<p>The <strong>$\mathbf b$-version</strong> spaces the spots out: with a vector $\mathbf b=(b_1,\dots,b_n)$ of positive integers, the sorted
+preferences must satisfy $\beta'_i\le b_1+\dots+b_i$. Every such list is a point in $\mathbb R^n$. Their convex hull is the
+<strong>$\mathbf b$-parking-function polytope</strong> $\mathfrak X_n(\mathbf b)$. The classical case is $\mathbf b=(1,\dots,1)$.</p>
+
+<h2>2. Counting points, and what “magic positive” means</h2>
+
+<p>Blow the polytope up by a factor $t$ and count the integer points inside. The count is a polynomial in $t$, the
+<em>Ehrhart polynomial</em>:
+$$\mathrm{ehr}(t)=\sum_k e_k\,t^k=\sum_i a_i\,t^i(1+t)^{n-i}.$$
+The second form is the <em>magic basis</em>. The polytope is <strong>Ehrhart positive</strong> if every $e_k\ge0$, and
+<strong>magic positive</strong> if every $a_i\ge 0$. Magic positivity is the stronger property, and it forces a third polynomial attached to the
+polytope (its $h^*$-polynomial) to have only real roots.</p>
+
+<div class="card">
+  <h3>The conjecture (Hill–Luo–Trinh–Vindas-Meléndez, arXiv:2607.15503, Conj. 8.1)</h3>
+  For every $n\ge3$ and every $\mathbf b\in\mathbb Z_{>0}^n$, the polytope $\mathfrak X_n(\mathbf b)$ is magic positive.
+  <p class="note" style="margin:8px 0 0">Known true for the classical parking-function polytope (Liu–Zhang) and for the family
+  $\mathbf b=(a,b,b,\dots,b)$ (the authors themselves), and checked in dimensions 3 and 4.</p>
+</div>
+
+<h2>3. The polytope is a recipe</h2>
+
+<p>The key structural fact: after shifting by $(1,\dots,1)$, the polytope is a <em>Minkowski sum</em>, a weighted blend of very simple
+ingredients. The ingredients are <strong>truncated cubes</strong>
+$$Q_k=\{x\in[0,1]^n:\ x_1+\dots+x_n\le k\},$$
+the unit cube with its corner sliced off at height $k$. The amounts come straight from $\mathbf b$: the entry $b_{n-k+1}$
+says how much of $Q_k$ goes in. Raising one entry of $\mathbf b$ just adds more of one ingredient.</p>
+
+<p>Now look at the coefficient $e_2$. Under Minkowski sums it behaves like a <strong>quadratic form</strong> in the amounts:
+$$e_2=\sum_k m_k^2\,e_2(Q_k)\;+\;\sum_{a<b} m_a m_b\cdot(\text{interaction of }Q_a\text{ and }Q_b).$$
+Also $a_2 = e_2-(n-1)e_1+\binom n2$, where $e_1$ is only <em>linear</em> in the amounts. So if any pair of
+ingredients has a negative interaction, pour in a lot of both. The negative quadratic term grows like $\lambda^2$ and eventually beats everything
+else. Both $e_2$ and $a_2$ go negative.</p>
+
+<figure>
+  <svg id="bump" viewBox="0 0 640 270" width="100%" role="img" aria-label="Magic coefficient a2 of X_15(b) as the two bumps in b grow, crossing zero between 14 and 15"></svg>
+  <figcaption>Exact, not schematic. Take $n=15$ and $\mathbf b=(1,\dots,1)$ with two entries (positions 7 and 11) raised to $v$. Because $a_2$ is exactly
+  quadratic in $v$, three exact values pin down the whole curve. Its leading coefficient is $e_2(Q_5+Q_9)\approx-303$, the negative interaction. It
+  crosses zero at $v\approx14.26$, so $v=15$ is a counterexample.</figcaption>
+</figure>
+
+<h2>4. Why the interaction turns negative: a missing sliver</h2>
+
+<p>The heart of the proof is an exact count. Take two truncated cubes two steps apart, $Q_{k-1}+Q_{k+1}$. It is <em>almost</em> the same as
+two copies of the middle one, $2Q_k$. The only difference is a thin sliver of points that $2Q_k$ contains and the sum doesn’t. Counting that
+sliver gives
+$$\mathrm{ehr}_{Q_{k-1}+Q_{k+1}}(t)=\mathrm{ehr}_{Q_k}(2t)\;-\;\binom nk\sum_{r=0}^{t-1}\binom{r+k-1}{k-1}\binom{r+n-k}{n-k}.$$
+Read off the $t^2$ coefficient, and the interaction becomes a contest between two terms:</p>
+<ul>
+  <li><strong>The doubled cube</strong>, $4\,e_2(Q_k)$, grows only like a polynomial: at most $2k^2H_n^2$, about $n^2(\log n)^2$.</li>
+  <li><strong>The missing sliver</strong> carries a factor $\binom nk$ with $k\approx n/2$, which grows exponentially, roughly like $2^n$.
+  A short integration-by-parts argument shows its $t^2$ part stays positive and at least $\binom nk/\big((k-1)n\big)$.</li>
+</ul>
+<p>Exponential beats polynomial. Once the sliver is bigger, the interaction is negative.</p>
+
+<figure>
+  <svg id="race" viewBox="0 0 640 290" width="100%" role="img" aria-label="Doubled cube term versus missing sliver term for n from 8 to 28 on a log scale, crossing at n = 17"></svg>
+  <figcaption>Exact values for $k=\lfloor n/2\rfloor$, log scale. The sliver overtakes the doubled cube at $n=17$. From there on,
+  $e_2(Q_{k-1}+Q_{k+1})<0$. For $n=14,15,16$ a wider pair does the job instead: $(5,9)$, $(5,9)$ and $(6,10)$. At $n=13$ no pair works.</figcaption>
+</figure>
+
+<div class="card">
+  <h3>Theorem 1</h3>
+  For every $n\ge 14$ there is a $\mathbf b\in\mathbb Z_{>0}^n$ with $e_2<0$ and $a_2<0$. So $\mathfrak X_n(\mathbf b)$ is neither
+  Ehrhart positive nor magic positive, and Conjecture 8.1 fails for every $n\ge14$.
+  <p class="note" style="margin:8px 0 0">The proof: exact arithmetic for $14\le n\le 22$, then a three-line induction for $n\ge 23$ comparing the polynomial bound with
+  $\binom nk$.</p>
+</div>
+
+<h2>5. Explicit counterexamples</h2>
+<p>Exact rational values from <code>verify_counterexamples.py</code>, rounded. $1^5$ means five 1s in a row.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>$n$</th><th>$\mathbf b$</th><th>$e_2$</th><th>$a_2$</th><th>note</th></tr></thead>
+  <tbody id="tbl"></tbody>
+</table>
+</div>
+<p class="note">The monotone rows answer the natural follow-up “what if $\mathbf b$ is sorted?”. Sorting doesn’t save it either.</p>
+
+<h2>6. A geometric side effect</h2>
+<p>The same sliver count works on the top face of the polytope. There the ingredients are hypersimplices $\Delta_{k,n}$, which are
+individually Ehrhart positive. Yet the symmetric sum of just two of them, $\Delta_{5,14}+\Delta_{9,14}$, has
+$e_2\approx-139.5$, and such sums fail in every dimension $d\ge 13$. The paper notes that this implies a statement about the Todd class of the
+permutohedral variety in dimension $d\ge13$, improving a known bound of $d\ge 24$. That remark gets less space in the paper than the main theorem.</p>
+
+<h2>7. What this does and doesn’t settle</h2>
+<ul>
+  <li><strong>Settled:</strong> Conjecture 8.1 is false for every $n\ge 14$, already at the level of Ehrhart positivity.</li>
+  <li><strong>Sharp for this mechanism:</strong> at $n=13$ the quadratic form $e_2$ is copositive, so no choice of amounts makes $e_2$ negative.
+  Whether $3\le n\le 13$ is always magic positive is still open. It is supported by computer search but not proved.</li>
+  <li><strong>Open:</strong> whether the $h^*$-polynomial of $\mathfrak X_n(\mathbf b)$ is always real-rooted. In the negative examples
+  checked, it still is.</li>
+</ul>
+
+<h2>8. Check it yourself</h2>
+<p>No dependencies, about eight seconds. It cross-checks the exact counting formula against an independent lattice-point counter and recomputes
+every number on this page.</p>
+<pre style="background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px;overflow-x:auto"><code>git clone https://github.com/AltSlate-Labs/b-parking-magic-disproof
+cd b-parking-magic-disproof
+python3 verify_counterexamples.py</code></pre>
+
+<footer>
+  Reference: C. Hill, A. Luo, V. Trinh &amp; A. R. Vindas-Meléndez, <em>Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes</em>, <a href="https://arxiv.org/abs/2607.15503">arXiv:2607.15503</a>.<br><br>
+  Companion result: <a href="https://altslate-labs.github.io/binder-vecchi-disproof/">refined Hodge–Poincaré polynomials of matroids are not log-concave</a>.<br><br>
+  AI assistants were used for exploration, counterexample search and drafting. See the disclosure in the paper. Every number is
+  reproduced by the exact verifier.
+</footer>
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, anchor) {
+    var t = el("text", { x: x, y: y, "text-anchor": anchor || "start" }, parent); t.textContent = s; return t;
+  }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+  // Chart 1: a2(v) for n = 15, exact quadratic through v = 14, 15, 16
+  var A = -303.07077577845433, B = 3880.0594322872894, C = 6319.261343491165;
+  var f = function (v) { return A * v * v + B * v + C; };
+  var s1 = document.getElementById("bump");
+  var L = 70, R = 610, T = 20, Bt = 220, vmin = 1, vmax = 20, ymin = -40000, ymax = 20000;
+  var X = function (v) { return L + (v - vmin) / (vmax - vmin) * (R - L); };
+  var Y = function (y) { return Bt - (y - ymin) / (ymax - ymin) * (Bt - T); };
+  [-40000, -20000, 0, 20000].forEach(function (y) {
+    txt(s1, L - 8, Y(y) + 4, y === 0 ? "0" : (y / 1000) + "k", "end");
+    el("line", { x1: L, y1: Y(y), x2: R, y2: Y(y), stroke: css("--rule") }, s1);
+  });
+  el("line", { x1: L, y1: Y(0), x2: R, y2: Y(0), stroke: css("--accent"), "stroke-dasharray": "5 4" }, s1);
+  var pts = [];
+  for (var v = vmin; v <= vmax + 1e-9; v += 0.25) pts.push(X(v) + "," + Y(f(v)));
+  el("polyline", { points: pts.join(" "), fill: "none", stroke: css("--fg"), "stroke-width": 2 }, s1);
+  for (var w = 1; w <= 20; w++) {
+    el("circle", { cx: X(w), cy: Y(f(w)), r: 3, fill: f(w) < 0 ? css("--accent") : css("--fg") }, s1);
+    if (w % 2 === 0 || w === 1 || w === 15) txt(s1, X(w), Bt + 18, String(w), "middle");
+  }
+  txt(s1, (L + R) / 2, Bt + 40, "bump size v  (b7 = b11 = v, all other entries 1)", "middle");
+  txt(s1, X(15) + 8, Y(f(15)) + 4, "v = 15: a₂ ≈ −3671");
+  txt(s1, X(1) + 4, Y(0) - 8, "a₂ = 0");
+  txt(s1, 12, T + 4, "a₂");
+
+  // Chart 2: doubled cube vs missing sliver, log scale
+  var race = [[8,81.51,6.56],[9,94.97,9.36],[10,133.03,13.79],[11,150.45,20.79],[12,197.07,32.73],[13,218.45,51.58],
+    [14,273.61,85.07],[15,298.98,138.7],[16,362.67,236.27],[17,392.02,395.16],[18,464.24,688.89],[19,497.57,1175.09],
+    [20,578.31,2084.0],[21,615.64,3610.91],[22,704.9,6489.16],[23,746.22,11387.99],[24,844.0,20682.01],[25,889.31,36682.93],
+    [26,995.61,67196.42],[27,1044.91,120260.71],[28,1159.73,221881.1]];
+  var s2 = document.getElementById("race");
+  var L2 = 70, R2 = 610, T2 = 20, B2 = 230, lmin = 0, lmax = 6;
+  var X2 = function (n) { return L2 + (n - 8) / 20 * (R2 - L2); };
+  var Y2 = function (v) { return B2 - (Math.log10(v) - lmin) / (lmax - lmin) * (B2 - T2); };
+  [1, 10, 100, 1000, 10000, 100000, 1000000].forEach(function (v) {
+    txt(s2, L2 - 8, Y2(v) + 4, v >= 1000 ? (v / 1000) + "k" : String(v), "end");
+    el("line", { x1: L2, y1: Y2(v), x2: R2, y2: Y2(v), stroke: css("--rule") }, s2);
+  });
+  el("line", { x1: X2(17), y1: T2, x2: X2(17), y2: B2, stroke: css("--accent"), "stroke-dasharray": "5 4" }, s2);
+  txt(s2, X2(17) + 6, T2 + 12, "n = 17: sliver wins");
+  [{ j: 1, name: "doubled cube 4·e₂(Q_k)  (~ n² log² n)", dash: "" },
+   { j: 2, name: "missing sliver  (~ C(n, k))", dash: "6 3" }].forEach(function (s, k) {
+    el("polyline", { points: race.map(function (r) { return X2(r[0]) + "," + Y2(r[s.j]); }).join(" "),
+      fill: "none", stroke: css("--fg"), "stroke-width": 2, "stroke-dasharray": s.dash }, s2);
+    var lx = L2 + 10, ly = T2 + 10 + k * 16;
+    el("line", { x1: lx, y1: ly, x2: lx + 24, y2: ly, stroke: css("--fg"), "stroke-width": 2, "stroke-dasharray": s.dash }, s2);
+    txt(s2, lx + 30, ly + 4, s.name);
+  });
+  for (var n = 8; n <= 28; n += 2) txt(s2, X2(n), B2 + 18, String(n), "middle");
+  txt(s2, (L2 + R2) / 2, B2 + 40, "n  (with k = ⌊n/2⌋)", "middle");
+
+  // Table
+  var rows = [
+    ["14", "(1⁵, 286, 1³, 286, 1⁴)", "+87,567.0", "+1,985.7", "control: still positive", false],
+    ["14", "(1⁵, 287, 1³, 287, 1⁴)", "+85,119.5", "−756.3", "first failure at n = 14", true],
+    ["15", "(1⁶, 14, 1³, 14, 1⁴)", "+7,629.4", "+1,238.2", "control: still positive", false],
+    ["15", "(1⁶, 15, 1³, 15, 1⁴)", "+3,050.5", "−3,670.8", "not magic positive", true],
+    ["15", "(1⁶, 16, 1³, 16, 1⁴)", "−2,134.6", "−9,185.9", "not even Ehrhart positive", true],
+    ["16", "(1⁵, 8, 1⁵, 8, 1⁴)", "+1,529.0", "−3,723.9", "small entries", true],
+    ["20", "(1⁹, 21⁶, 87⁵)", "−1.064×10⁶", "−1.169×10⁶", "sorted increasing", true],
+    ["22", "(300⁷, 101⁸, 1⁷)", "−1.969×10⁷", "−2.096×10⁷", "sorted decreasing", true]
+  ];
+  var tb = document.getElementById("tbl");
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    for (var j = 0; j < 5; j++) {
+      var td = document.createElement("td"); td.textContent = r[j];
+      if ((j === 2 || j === 3) && r[j].charAt(0) === "−") td.className = "bad";
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
